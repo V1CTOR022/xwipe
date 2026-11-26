@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      width: 340px;
+      padding: 20px;
+      background: #fff;
+      color: #000;
+      font: 13px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #000; }
+    .title { display: flex; align-items: center; gap: 8px; }
+    .logo { height: 28px; width: auto; display: block; }
+    h1 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+    #handle { font-size: 12px; color: #666; }
+
+    .langs { display: flex; gap: 6px; }
+    .langs button { padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; opacity: .35; filter: grayscale(1); transition: opacity .15s, filter .15s; }
+    .langs button:hover { opacity: .7; }
+    .langs button.on { opacity: 1; filter: none; }
+    .langs svg { width: 22px; height: 15px; border: 1px solid #000; border-radius: 2px; display: block; }
+
+    .count { padding: 20px 0 16px; border-bottom: 1px solid #000; }
+    .count .big { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .cap { margin-top: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #666; }
+
+    .sub { display: flex; border-bottom: 1px solid #000; }
+    .sub div { flex: 1; padding: 10px 0; }
+    .sub div + div { padding-left: 12px; border-left: 1px solid #000; }
+    .sub b { display: block; font-size: 16px; font-variant-numeric: tabular-nums; }
+    .sub span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #666; }
+
+    .opts { padding: 16px 0 4px; border-bottom: 1px solid #000; }
+    .group { margin-bottom: 16px; }
+    .group > .cap { margin: 0 0 8px; }
+
+    .seg { display: flex; border: 1px solid #000; }
+    .seg button, .chips button {
+      font: inherit; font-size: 12px; cursor: pointer; color: #000; background: #fff; border: 0;
+    }
+    .seg button { flex: 1; padding: 8px 0; }
+    .seg button + button { border-left: 1px solid #000; }
+    .seg button.on, .chips button.on { background: #000; color: #fff; }
+
+    #speedCustom { display: none; margin-top: 12px; }
+    #speedCustom.show { display: block; }
+    .rangeRow { display: flex; align-items: center; gap: 12px; }
+    input[type="range"] { flex: 1; -webkit-appearance: none; appearance: none; height: 2px; background: #000; outline: none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #000; border: 3px solid #fff; box-shadow: 0 0 0 1px #000; cursor: pointer; }
+    #rangeOut { min-width: 44px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    #warn { margin-top: 8px; font-size: 11px; color: #666; visibility: hidden; }
+    #warn.show { visibility: visible; }
+
+    .chips { display: flex; flex-wrap: nowrap; gap: 5px; }
+    .chips button { padding: 6px 9px; border: 1px solid #000; border-radius: 999px; white-space: nowrap; }
+    .chips button:not(.on):hover { background: #f0f0f0; }
+
+    #custom { display: none; margin-top: 10px; }
+    #custom.show { display: block; }
+    #custom input {
+      width: 100%; padding: 8px 14px; border: 1px solid #000; border-radius: 999px;
+      background: #fff; color: #000; font: inherit; font-size: 13px; color-scheme: light;
+    }
+    #custom input:focus { outline: 2px solid #000; outline-offset: 1px; }
+
+    .btns { display: flex; gap: 8px; padding-top: 16px; }
+    .btns button {
+      flex: 1; padding: 11px; border: 1px solid #000; border-radius: 999px;
+      font: inherit; font-weight: 600; cursor: pointer; background: #fff; color: #000;
+    }
+    .btns button:hover { background: #000; color: #fff; }
+    #start { background: #000; color: #fff; }
+    #start:hover { background: #fff; color: #000; }
+
+    .foot { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    #status { font-size: 11px; color: #666; min-height: 15px; }
+    .links { display: flex; align-items: center; gap: 14px; }
+    .links a { color: #000; line-height: 0; opacity: .6; transition: opacity .15s; }
+    .links a:hover { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <img class="logo" src="icons/logo.png" alt="" />
+      <h1 data-i18n="title">Xwipe</h1>
+      <span id="handle"></span>
+    </div>
+    <div class="langs" id="langs">
+      <button data-lang="pt" title="Português" aria-label="Português">
+        <svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#009c3b"/><path d="M11 2 20 7.5 11 13 2 7.5Z" fill="#ffdf00"/><circle cx="11" cy="7.5" r="3.2" fill="#002776"/></svg>
+      </button>
+      <button data-lang="en" title="English" aria-label="English">
+        <svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#fff"/><g fill="#b22234"><rect y="0" width="22" height="1.2"/><rect y="2.4" width="22" height="1.2"/><rect y="4.8" width="22" height="1.2"/><rect y="7.2" width="22" height="1.2"/><rect y="9.6" width="22" height="1.2"/><rect y="12" width="22" height="1.2"/><rect y="14.4" width="22" height="0.6"/></g><rect width="10" height="8" fill="#3c3b6e"/></svg>
+      </button>
+      <button data-lang="es" title="Español" aria-label="Español">
+        <svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#aa151b"/><rect y="3.75" width="22" height="7.5" fill="#f1bf00"/></svg>
+      </button>
+      <button data-lang="ru" title="Русский" aria-label="Русский">
+        <svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#fff"/><rect y="5" width="22" height="5" fill="#0039a6"/><rect y="10" width="22" height="5" fill="#d52b1e"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="count">
+    <div class="big" id="n-del">0</div>
+    <div class="cap" id="cap-del"></div>
+  </div>
+
+  <div class="sub">
+    <div><b id="n-rt">0</b><span id="cap-rt"></span></div>
+    <div><b id="n-skip">0</b><span data-i18n="skipped">Ignorados</span></div>
+  </div>
+
+  <div class="opts">
+    <div class="group">
+      <div class="cap" data-i18n="speed">Velocidade</div>
+      <div class="seg" id="speed">
+        <button data-v="4000" data-i18n="slow">Lenta</button>
+        <button data-v="2500" class="on" data-i18n="normal">Normal</button>
+        <button data-v="1500" data-i18n="fast">Rápida</button>
+        <button data-v="custom" data-i18n="adjust">Ajustar</button>
+      </div>
+      <div id="speedCustom">
+        <div class="rangeRow">
+          <input type="range" id="range" min="500" max="6000" step="100" value="2500" />
+          <output id="rangeOut">2,5 s</output>
+        </div>
+        <div id="warn" data-i18n="warn">Abaixo de 1 s aumenta o risco de bloqueio.</div>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="cap" data-i18n="period">Apagar posts de</div>
+      <div class="chips" id="period">
+        <button data-m="0" class="on" data-i18n="all">Todos</button>
+        <button data-m="1" data-i18n="m1">+1 mês</button>
+        <button data-m="6" data-i18n="m6">+6 meses</button>
+        <button data-m="12" data-i18n="y1">+1 ano</button>
+        <button data-m="custom" data-i18n="date">Data</button>
+      </div>
+      <div id="custom"><input type="date" id="before" /></div>
+    </div>
+  </div>
+
+  <div class="btns">
+    <button id="start" data-i18n="start">Iniciar</button>
+    <button id="stop" data-i18n="stop">Parar</button>
+  </div>
+
+  <div class="foot">
+    <div id="status"></div>
+    <div class="links">
+    <a id="xprofile" href="https://x.com/vargaskoss" title="@vargaskoss" aria-label="@vargaskoss no X">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z"/></svg>
+    </a>
+    <a id="github" href="#" title="GitHub" aria-label="GitHub">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
